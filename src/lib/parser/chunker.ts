@@ -145,7 +145,7 @@ export function chunkTopic(
   if (currentChunk.trim()) {
     chunks.push({
       topic_id: topic.id,
-      chunk_index: currentChunkIndex++,
+      chunk_index: currentChunkIndex,
       text: currentChunk.trim(),
       token_count: estimateTokens(currentChunk),
     });
@@ -213,7 +213,7 @@ export function chunkBodyText(
     if (currentChunk.trim()) {
       chunks.push({
         topic_id: topicId,
-        chunk_index: chunkIndex++,
+        chunk_index: chunkIndex,
         text: currentChunk.trim(),
         token_count: estimateTokens(currentChunk),
       });
@@ -326,7 +326,7 @@ export function chunkBodyText(
   if (currentChunk.trim()) {
     chunks.push({
       topic_id: topicId,
-      chunk_index: chunkIndex++,
+      chunk_index: chunkIndex,
       text: currentChunk.trim(),
       token_count: estimateTokens(currentChunk),
     });

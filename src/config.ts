@@ -52,7 +52,8 @@ export async function loadConfig(): Promise<ServerConfig> {
     } catch (error) {
       throw new Error(
         `SYNERGYDE_LOCAL_DOC_PATH is not readable or does not exist: ${resolvedPath}. ` +
-        `Error: ${error instanceof Error ? error.message : String(error)}`
+        `Error: ${error instanceof Error ? error.message : String(error)}`,
+        { cause: error }
       );
     }
   }
